@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо: новости канала «Чёрные береты»</title>
+<style>
+  body { margin: 0; background: #1E1E1E; color: #F2F2F2; font-family: "TildaSans", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<!--
+  Лента новостей Telegram-канала «Чёрные береты» для Tilda (блок T123 «HTML-код»).
+  Вставьте весь этот код в блок T123.
+  В строке ниже укажите адрес файла posts.json на GitHub Pages:
+  posts.json
+-->
+<script>var FEED_URL = "posts.json";</script>
+
+<div class="yamorpeh-feed" lang="ru">
+  <div class="yamorpeh-feed__head">
+    <h2 class="yamorpeh-feed__title">Новости канала «Чёрные береты»</h2>
+    <a class="yamorpeh-feed__subscribe" href="https://t.me/yamorpeh" target="_blank" rel="noopener">Подписаться</a>
+  </div>
+  <p class="yamorpeh-feed__status" role="status">Загружаем новости…</p>
+  <div class="yamorpeh-feed__list" aria-busy="true"></div>
+  <p class="yamorpeh-feed__notice" hidden></p>
+  <div class="yamorpeh-feed__actions">
+    <button type="button" class="yamorpeh-feed__more" hidden>Показать ещё</button>
+  </div>
+  <noscript>
+    <p class="yamorpeh-feed__error">Для ленты нужен JavaScript. <a href="https://t.me/yamorpeh" target="_blank" rel="noopener">Открыть канал в Telegram</a></p>
+  </noscript>
+</div>
+
+<style>
+.yamorpeh-feed {
+  --yf-bg: transparent;
+  --yf-card: #333333;
+  --yf-text: #F2F2F2;
+  --yf-muted: #BDBDBD;
+  --yf-accent: #B3202A;
+  --yf-accent-hover: #cc2a34;
+  --yf-line: rgba(242, 242, 242, 0.10);
+  --yf-radius: 8px;
+  --yf-gap: 20px;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  background: var(--yf-bg);
+  color: var(--yf-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  color-scheme: dark;
+}
+.yamorpeh-feed *,
+.yamorpeh-feed *::before,
+.yamorpeh-feed *::after { box-sizing: border-box; }
+.yamorpeh-feed :focus-visible { outline: 2px solid #F2F2F2; outline-offset: 3px; }
+
+.yamorpeh-feed__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 0 0 20px;
+}
+.yamorpeh-feed .yamorpeh-feed__title {
+  margin: 0;
+  padding: 0;
+  color: var(--yf-text);
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.yamorpeh-feed a.yamorpeh-feed__subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 22px;
+  border-radius: var(--yf-radius);
+  background: var(--yf-accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .16s ease-out;
+}
+.yamorpeh-feed a.yamorpeh-feed__subscribe:hover { background: var(--yf-accent-hover); color: #FFFFFF; }
+
+.yamorpeh-feed__status {
+  min-height: 1.2em;
+  margin: 0 0 14px;
+  color: var(--yf-muted);
+  font-size: 14px;
+}
+.yamorpeh-feed__status:empty { display: none; }
+
+.yamorpeh-feed__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--yf-gap);
+}
+.yamorpeh-feed__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--yf-card);
+  border: 1px solid var(--yf-line);
+  border-radius: var(--yf-radius);
+  color: var(--yf-text);
+}
+.yamorpeh-feed__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #262626;
+  overflow: hidden;
+}
+.yamorpeh-feed__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  transition: transform .3s ease-out;
+}
+.yamorpeh-feed__media:hover img { transform: scale(1.03); }
+.yamorpeh-feed__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  pointer-events: none;
+}
+.yamorpeh-feed__play::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 16px;
+  border-style: solid;
+  border-width: 12px 0 12px 18px;
+  border-color: transparent transparent transparent #FFFFFF;
+}
+.yamorpeh-feed__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 10px;
+  padding: 16px 18px 18px;
+}
+.yamorpeh-feed__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--yf-muted);
+  font-size: 14px;
+}
+.yamorpeh-feed__badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--yf-accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.yamorpeh-feed__views { margin-left: auto; }
+.yamorpeh-feed .yamorpeh-feed__text {
+  margin: 0;
+  color: var(--yf-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+.yamorpeh-feed__text a { color: var(--yf-text); text-decoration: underline; text-underline-offset: 2px; }
+.yamorpeh-feed__text--empty { color: var(--yf-muted); font-style: italic; }
+.yamorpeh-feed__footer { margin-top: auto; padding-top: 4px; }
+.yamorpeh-feed a.yamorpeh-feed__open {
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--yf-accent);
+  padding-bottom: 2px;
+}
+.yamorpeh-feed a.yamorpeh-feed__open:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+
+.yamorpeh-feed__actions { display: flex; justify-content: center; margin-top: 24px; }
+.yamorpeh-feed button.yamorpeh-feed__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  min-width: 200px;
+  padding: 10px 28px;
+  border: 2px solid var(--yf-accent);
+  border-radius: var(--yf-radius);
+  background: transparent;
+  color: var(--yf-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color .16s ease-out;
+}
+.yamorpeh-feed button.yamorpeh-feed__more:hover { background: var(--yf-accent); }
+.yamorpeh-feed button.yamorpeh-feed__more:disabled { opacity: .6; cursor: wait; }
+.yamorpeh-feed button.yamorpeh-feed__more[hidden],
+.yamorpeh-feed__notice[hidden] { display: none; }
+.yamorpeh-feed__notice { margin: 16px 0 0; text-align: center; color: var(--yf-muted); }
+
+.yamorpeh-feed__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 20px;
+  background: var(--yf-card);
+  border: 1px solid var(--yf-line);
+  border-radius: var(--yf-radius);
+  color: var(--yf-text);
+}
+.yamorpeh-feed__error a { color: #FFFFFF; text-decoration: underline; }
+
+.yamorpeh-feed__skeleton {
+  min-height: 280px;
+  background: linear-gradient(90deg, #333333 0%, #3d3d3d 50%, #333333 100%);
+  background-size: 200% 100%;
+  animation: yamorpeh-feed-pulse 1.4s ease-in-out infinite;
+}
+@keyframes yamorpeh-feed-pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+@media (max-width: 980px) {
+  .yamorpeh-feed__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .yamorpeh-feed { padding: 16px 12px; }
+  .yamorpeh-feed .yamorpeh-feed__title { font-size: 24px; }
+  .yamorpeh-feed__list { grid-template-columns: 1fr; gap: 16px; }
+  .yamorpeh-feed button.yamorpeh-feed__more { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yamorpeh-feed__skeleton { animation: none; }
+  .yamorpeh-feed__media img { transition: none; }
+}
+</style>
+
+<script>
+(function () {
+  var feedUrl = (typeof FEED_URL === "string" && FEED_URL) ? FEED_URL : "";
+  var CHANNEL_URL = "https://t.me/yamorpeh";
+  var PAGE_SIZE = 12; // сколько карточек показывать за раз, если FEED_URL указывает на файл posts.json
+  var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function validId(v) {
+    if (typeof v === "number" && isFinite(v) && Math.floor(v) === v && v > 0 && v < 1e12) return String(v);
+    if (typeof v === "string" && /^[1-9]\d{0,11}$/.test(v)) return v;
+    return "";
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* Дата по московскому времени: «15 декабря 2026, 10:23» */
+  function formatDate(iso) {
+    if (typeof iso !== "string" || !iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var m = new Date(d.getTime() + 3 * 3600 * 1000); // Москва = UTC+3
+    return m.getUTCDate() + " " + MONTHS[m.getUTCMonth()] + " " + m.getUTCFullYear() + ", " + pad(m.getUTCHours()) + ":" + pad(m.getUTCMinutes());
+  }
+
+  function withParam(url, key, value) {
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + key + "=" + encodeURIComponent(value);
+  }
+
+  function channelLink(label) {
+    var a = el("a", "", label);
+    a.href = CHANNEL_URL;
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  }
+
+  /* Безопасная вставка html из feed.php: оставляем только a, b, i, br, strong, em */
+  function safeHtml(html) {
+    var allowed = { A: 1, B: 1, I: 1, BR: 1, STRONG: 1, EM: 1 };
+    var tpl = document.createElement("template");
+    tpl.innerHTML = String(html || "");
+    function walk(src, dst) {
+      var nodes = src.childNodes;
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        if (node.nodeType === 3) {
+          dst.appendChild(document.createTextNode(node.nodeValue));
+        } else if (node.nodeType === 1) {
+          if (allowed[node.tagName]) {
+            var copy = document.createElement(node.tagName.toLowerCase());
+            if (node.tagName === "A") {
+              var href = node.getAttribute("href") || "";
+              if (/^(https?:\/\/|tg:\/\/|mailto:)/i.test(href)) {
+                copy.setAttribute("href", href);
+                copy.setAttribute("target", "_blank");
+                copy.setAttribute("rel", "noopener");
+              }
+            }
+            walk(node, copy);
+            dst.appendChild(copy);
+          } else if (!/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(node.tagName)) {
+            walk(node, dst);
+          }
+        }
+      }
+    }
+    var frag = document.createDocumentFragment();
+    walk(tpl.content, frag);
+    return frag;
+  }
+
+  /* Относительные адреса картинок (img/144.jpg) считаются от адреса файла ленты */
+  function resolveMedia(src) {
+    if (!src || typeof src !== "string") return "";
+    if (/^(https?:)?\/\//i.test(src) || /^data:/i.test(src)) return src;
+    try {
+      var base = new URL(feedUrl, window.location.href);
+      var u = new URL(src, base);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+      return u.toString();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function renderPost(post) {
+    var card = el("article", "yamorpeh-feed__card");
+    var url = CHANNEL_URL + "/" + post.id;
+    var imgSrc = resolveMedia(post.photo) || resolveMedia(post.video_thumb);
+    var dateText = formatDate(post.date);
+
+    if (imgSrc) {
+      var media = el("a", "yamorpeh-feed__media");
+      media.href = url;
+      media.target = "_blank";
+      media.rel = "noopener";
+      media.setAttribute("aria-label", (post.has_video ? "Видео" : "Фото") + " к записи" + (dateText ? " от " + dateText : "") + " в Telegram");
+      var img = document.createElement("img");
+      img.src = imgSrc;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function () { media.remove(); });
+      media.appendChild(img);
+      if (post.has_video) media.appendChild(el("span", "yamorpeh-feed__play"));
+      card.appendChild(media);
+    }
+
+    var body = el("div", "yamorpeh-feed__body");
+    var meta = el("div", "yamorpeh-feed__meta");
+    if (dateText) {
+      var time = el("time", "yamorpeh-feed__date", dateText);
+      time.setAttribute("datetime", post.date);
+      meta.appendChild(time);
+    }
+    if (post.has_video) meta.appendChild(el("span", "yamorpeh-feed__badge", "Видео"));
+    if (post.views) meta.appendChild(el("span", "yamorpeh-feed__views", post.views + " просмотров"));
+    if (meta.childNodes.length) body.appendChild(meta);
+
+    var text = typeof post.text === "string" ? post.text : "";
+    var p = el("p", "yamorpeh-feed__text");
+    if (text) {
+      if (post.html) p.appendChild(safeHtml(post.html));
+      else p.textContent = text;
+    } else {
+      p.className += " yamorpeh-feed__text--empty";
+      p.textContent = post.has_video ? "Видеозапись в канале" : (imgSrc ? "Фотография в канале" : "Запись в канале");
+    }
+    body.appendChild(p);
+
+    var footer = el("div", "yamorpeh-feed__footer");
+    var open = el("a", "yamorpeh-feed__open", "Читать в Telegram");
+    open.href = url;
+    open.target = "_blank";
+    open.rel = "noopener";
+    footer.appendChild(open);
+    body.appendChild(footer);
+    card.appendChild(body);
+    return card;
+  }
+
+  function boot(root) {
+    if (root.getAttribute("data-ready") === "1") return;
+    root.setAttribute("data-ready", "1");
+    var status = root.querySelector(".yamorpeh-feed__status");
+    var list = root.querySelector(".yamorpeh-feed__list");
+    var more = root.querySelector(".yamorpeh-feed__more");
+    var notice = root.querySelector(".yamorpeh-feed__notice");
+    var seen = {};
+    var nextBefore = "";
+    var loading = false;
+    var staticMode = false;   // true, если лента — готовый файл posts.json со всеми постами
+    var staticPosts = [];
+    var staticShown = 0;
+
+    function showStaticChunk() {
+      var chunk = staticPosts.slice(staticShown, staticShown + PAGE_SIZE);
+      chunk.forEach(function (post) { list.appendChild(renderPost(post)); });
+      staticShown += chunk.length;
+      more.hidden = staticShown >= staticPosts.length;
+      status.textContent = "Показано записей: " + staticShown;
+    }
+
+    for (var s = 0; s < 3; s++) list.appendChild(el("div", "yamorpeh-feed__card yamorpeh-feed__skeleton"));
+
+    function showError() {
+      list.removeAttribute("aria-busy");
+      clear(list);
+      var box = el("p", "yamorpeh-feed__error", "Не удалось загрузить новости. ");
+      box.appendChild(channelLink("Открыть канал «Чёрные береты» в Telegram"));
+      list.appendChild(box);
+      status.textContent = "";
+      more.hidden = true;
+    }
+
+    function updateCursor(before, data, added) {
+      var cursor = validId(data.next_before);
+      if (!added || !cursor || cursor === String(before || "")) {
+        nextBefore = "";
+        more.hidden = true;
+        return;
+      }
+      nextBefore = cursor;
+      more.hidden = false;
+    }
+
+    function load(before, append) {
+      if (loading) return;
+      loading = true;
+      notice.hidden = true;
+      if (append) {
+        more.disabled = true;
+        more.textContent = "Загружаем…";
+      }
+      var url = before ? withParam(feedUrl, "before", before) : feedUrl;
+      var controller = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+
+      fetch(url, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        headers: { Accept: "application/json" },
+        signal: controller ? controller.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (!data || !Array.isArray(data.posts)) throw new Error("shape");
+        list.removeAttribute("aria-busy");
+        if (!append) clear(list);
+
+        // Готовый файл posts.json (например, на GitHub Pages): листаем на стороне браузера
+        if (!append && /\.json(\?|#|$)/i.test(feedUrl)) {
+          staticMode = true;
+          staticPosts = [];
+          data.posts.forEach(function (post) {
+            var sid = validId(post && post.id);
+            if (!sid || seen[sid]) return;
+            seen[sid] = true;
+            post.id = sid;
+            staticPosts.push(post);
+          });
+          staticShown = 0;
+          if (!staticPosts.length) {
+            var emptyStatic = el("p", "yamorpeh-feed__error", "В канале пока нет записей. ");
+            emptyStatic.appendChild(channelLink("Открыть канал в Telegram"));
+            list.appendChild(emptyStatic);
+            more.hidden = true;
+            status.textContent = "";
+            return;
+          }
+          showStaticChunk();
+          return;
+        }
+
+        var fresh = [];
+        data.posts.forEach(function (post) {
+          var id = validId(post && post.id);
+          if (!id || seen[id]) return;
+          seen[id] = true;
+          post.id = id;
+          fresh.push(post);
+        });
+        if (!fresh.length) {
+          if (!append) {
+            var empty = el("p", "yamorpeh-feed__error", "В канале пока нет записей. ");
+            empty.appendChild(channelLink("Открыть канал в Telegram"));
+            list.appendChild(empty);
+          } else {
+            notice.hidden = false;
+            notice.textContent = "Более ранних записей нет.";
+          }
+          updateCursor(before, data, 0);
+          status.textContent = "";
+          return;
+        }
+        fresh.forEach(function (post) { list.appendChild(renderPost(post)); });
+        var count = list.querySelectorAll(".yamorpeh-feed__card").length;
+        status.textContent = "Показано записей: " + count;
+        updateCursor(before, data, fresh.length);
+      }).catch(function () {
+        if (!append) {
+          showError();
+        } else {
+          notice.hidden = false;
+          notice.textContent = "Не удалось загрузить более ранние записи. Попробуйте ещё раз.";
+        }
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+        loading = false;
+        more.disabled = false;
+        more.textContent = "Показать ещё";
+      });
+    }
+
+    more.addEventListener("click", function () {
+      if (staticMode) {
+        showStaticChunk();
+      } else if (nextBefore) {
+        load(nextBefore, true);
+      }
+    });
+
+    if (!feedUrl || (feedUrl.indexOf("ВАШ-ДОМЕН") !== -1 || feedUrl.indexOf("<") !== -1)) {
+      showError();
+      return;
+    }
+    load("", false);
+  }
+
+  function start() {
+    var roots = document.querySelectorAll(".yamorpeh-feed");
+    for (var i = 0; i < roots.length; i++) boot(roots[i]);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+</body>
+</html>
