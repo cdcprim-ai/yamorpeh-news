@@ -1,6 +1,6 @@
 {
   "channel": "yamorpeh",
-  "updated": "2026-12-19T21:50:07Z",
+  "updated": "2026-12-19T22:28:11Z",
   "posts": [
     {
       "id": 150,
@@ -11,7 +11,7 @@
       "photo": "img/150.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "89"
+      "views": "92"
     },
     {
       "id": 149,
@@ -44,7 +44,7 @@
       "photo": "img/147.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "180"
+      "views": "181"
     },
     {
       "id": 146,
@@ -154,7 +154,7 @@
       "photo": null,
       "video_thumb": "img/132.jpg",
       "has_video": true,
-      "views": "434"
+      "views": "435"
     },
     {
       "id": 131,
@@ -176,7 +176,7 @@
       "photo": null,
       "video_thumb": "img/130.jpg",
       "has_video": true,
-      "views": "403"
+      "views": "404"
     },
     {
       "id": 129,
