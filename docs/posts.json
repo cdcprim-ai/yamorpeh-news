@@ -1,7 +1,18 @@
 {
   "channel": "yamorpeh",
-  "updated": "2026-12-21T19:55:48Z",
+  "updated": "2026-12-21T20:38:51Z",
   "posts": [
+    {
+      "id": 154,
+      "url": "https://t.me/yamorpeh/154",
+      "date": "2026-12-21T19:56:42Z",
+      "text": "",
+      "html": "",
+      "photo": null,
+      "video_thumb": null,
+      "has_video": false,
+      "views": "38"
+    },
     {
       "id": 153,
       "url": "https://t.me/yamorpeh/153",
@@ -11,7 +22,7 @@
       "photo": "img/153.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "109"
+      "views": "125"
     },
     {
       "id": 152,
@@ -22,7 +33,7 @@
       "photo": null,
       "video_thumb": "img/152.jpg",
       "has_video": true,
-      "views": "431"
+      "views": "450"
     },
     {
       "id": 151,
@@ -33,7 +44,7 @@
       "photo": null,
       "video_thumb": "img/151.jpg",
       "has_video": true,
-      "views": "204"
+      "views": "210"
     },
     {
       "id": 150,
@@ -44,7 +55,7 @@
       "photo": "img/150.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "226"
+      "views": "236"
     },
     {
       "id": 149,
@@ -55,7 +66,7 @@
       "photo": null,
       "video_thumb": "img/149.jpg",
       "has_video": true,
-      "views": "325"
+      "views": "333"
     },
     {
       "id": 148,
@@ -66,7 +77,7 @@
       "photo": null,
       "video_thumb": "img/148.jpg",
       "has_video": true,
-      "views": "263"
+      "views": "269"
     },
     {
       "id": 147,
@@ -77,7 +88,7 @@
       "photo": "img/147.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "253"
+      "views": "264"
     },
     {
       "id": 146,
@@ -88,7 +99,7 @@
       "photo": "img/146.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "268"
+      "views": "271"
     },
     {
       "id": 144,
@@ -99,7 +110,7 @@
       "photo": "img/144.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "653"
+      "views": "657"
     },
     {
       "id": 143,
@@ -121,7 +132,7 @@
       "photo": null,
       "video_thumb": "img/142.jpg",
       "has_video": true,
-      "views": "488"
+      "views": "492"
     },
     {
       "id": 140,
@@ -132,7 +143,7 @@
       "photo": null,
       "video_thumb": "img/140.jpg",
       "has_video": true,
-      "views": "469"
+      "views": "481"
     },
     {
       "id": 139,
@@ -143,7 +154,7 @@
       "photo": null,
       "video_thumb": "img/139.jpg",
       "has_video": true,
-      "views": "359"
+      "views": "361"
     },
     {
       "id": 136,
@@ -154,7 +165,7 @@
       "photo": null,
       "video_thumb": "img/136.jpg",
       "has_video": true,
-      "views": "456"
+      "views": "459"
     },
     {
       "id": 134,
@@ -165,7 +176,7 @@
       "photo": null,
       "video_thumb": "img/134.jpg",
       "has_video": true,
-      "views": "415"
+      "views": "421"
     },
     {
       "id": 133,
@@ -176,7 +187,7 @@
       "photo": "img/133.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "473"
+      "views": "475"
     },
     {
       "id": 132,
@@ -187,7 +198,7 @@
       "photo": null,
       "video_thumb": "img/132.jpg",
       "has_video": true,
-      "views": "458"
+      "views": "460"
     },
     {
       "id": 131,
@@ -198,7 +209,7 @@
       "photo": null,
       "video_thumb": null,
       "has_video": false,
-      "views": "396"
+      "views": "397"
     },
     {
       "id": 130,
@@ -209,7 +220,7 @@
       "photo": null,
       "video_thumb": "img/130.jpg",
       "has_video": true,
-      "views": "420"
+      "views": "421"
     },
     {
       "id": 129,
@@ -220,7 +231,7 @@
       "photo": "img/129.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "468"
+      "views": "469"
     },
     {
       "id": 128,
@@ -231,7 +242,7 @@
       "photo": "img/128.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "480"
+      "views": "481"
     },
     {
       "id": 127,
@@ -242,7 +253,7 @@
       "photo": null,
       "video_thumb": "img/127.jpg",
       "has_video": true,
-      "views": "402"
+      "views": "403"
     },
     {
       "id": 126,
@@ -253,7 +264,7 @@
       "photo": null,
       "video_thumb": "img/126.jpg",
       "has_video": true,
-      "views": "425"
+      "views": "426"
     },
     {
       "id": 123,
@@ -264,7 +275,7 @@
       "photo": "img/123.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "425"
+      "views": "426"
     },
     {
       "id": 122,
@@ -275,7 +286,7 @@
       "photo": null,
       "video_thumb": "img/122.jpg",
       "has_video": true,
-      "views": "402"
+      "views": "403"
     },
     {
       "id": 121,
@@ -286,7 +297,7 @@
       "photo": null,
       "video_thumb": "img/121.jpg",
       "has_video": true,
-      "views": "376"
+      "views": "377"
     },
     {
       "id": 120,
@@ -297,7 +308,7 @@
       "photo": null,
       "video_thumb": "img/120.jpg",
       "has_video": true,
-      "views": "337"
+      "views": "338"
     },
     {
       "id": 119,
@@ -308,7 +319,7 @@
       "photo": null,
       "video_thumb": "img/119.jpg",
       "has_video": true,
-      "views": "351"
+      "views": "352"
     },
     {
       "id": 118,
@@ -319,7 +330,7 @@
       "photo": null,
       "video_thumb": "img/118.jpg",
       "has_video": true,
-      "views": "318"
+      "views": "319"
     },
     {
       "id": 117,
@@ -330,7 +341,7 @@
       "photo": null,
       "video_thumb": "img/117.jpg",
       "has_video": true,
-      "views": "315"
+      "views": "316"
     },
     {
       "id": 116,
@@ -341,7 +352,7 @@
       "photo": null,
       "video_thumb": "img/116.jpg",
       "has_video": true,
-      "views": "321"
+      "views": "322"
     },
     {
       "id": 115,
@@ -352,7 +363,7 @@
       "photo": null,
       "video_thumb": "img/115.jpg",
       "has_video": true,
-      "views": "330"
+      "views": "331"
     },
     {
       "id": 114,
@@ -374,7 +385,7 @@
       "photo": "img/111.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "495"
+      "views": "496"
     },
     {
       "id": 110,
@@ -385,7 +396,7 @@
       "photo": null,
       "video_thumb": "img/110.jpg",
       "has_video": true,
-      "views": "623"
+      "views": "624"
     },
     {
       "id": 109,
@@ -396,7 +407,7 @@
       "photo": null,
       "video_thumb": "img/109.jpg",
       "has_video": true,
-      "views": "505"
+      "views": "506"
     },
     {
       "id": 108,
@@ -407,7 +418,7 @@
       "photo": null,
       "video_thumb": "img/108.jpg",
       "has_video": true,
-      "views": "481"
+      "views": "482"
     },
     {
       "id": 107,
@@ -418,7 +429,7 @@
       "photo": null,
       "video_thumb": "img/107.jpg",
       "has_video": true,
-      "views": "426"
+      "views": "427"
     },
     {
       "id": 106,
@@ -429,7 +440,7 @@
       "photo": null,
       "video_thumb": "img/106.jpg",
       "has_video": true,
-      "views": "419"
+      "views": "420"
     },
     {
       "id": 105,
@@ -440,7 +451,7 @@
       "photo": null,
       "video_thumb": "img/105.jpg",
       "has_video": true,
-      "views": "497"
+      "views": "498"
     },
     {
       "id": 104,
@@ -451,7 +462,7 @@
       "photo": null,
       "video_thumb": "img/104.jpg",
       "has_video": true,
-      "views": "489"
+      "views": "490"
     },
     {
       "id": 103,
@@ -462,7 +473,7 @@
       "photo": null,
       "video_thumb": "img/103.jpg",
       "has_video": true,
-      "views": "424"
+      "views": "425"
     },
     {
       "id": 102,
@@ -473,7 +484,7 @@
       "photo": null,
       "video_thumb": "img/102.jpg",
       "has_video": true,
-      "views": "477"
+      "views": "478"
     },
     {
       "id": 101,
@@ -484,7 +495,7 @@
       "photo": null,
       "video_thumb": "img/101.jpg",
       "has_video": true,
-      "views": "403"
+      "views": "404"
     },
     {
       "id": 100,
@@ -495,7 +506,7 @@
       "photo": "img/100.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "436"
+      "views": "437"
     },
     {
       "id": 99,
@@ -506,7 +517,7 @@
       "photo": null,
       "video_thumb": null,
       "has_video": false,
-      "views": "481"
+      "views": "482"
     },
     {
       "id": 98,
@@ -517,7 +528,7 @@
       "photo": null,
       "video_thumb": "img/98.jpg",
       "has_video": true,
-      "views": "442"
+      "views": "443"
     },
     {
       "id": 97,
@@ -528,7 +539,7 @@
       "photo": null,
       "video_thumb": "img/97.jpg",
       "has_video": true,
-      "views": "415"
+      "views": "416"
     },
     {
       "id": 96,
@@ -539,7 +550,7 @@
       "photo": null,
       "video_thumb": "img/96.jpg",
       "has_video": true,
-      "views": "407"
+      "views": "408"
     },
     {
       "id": 93,
@@ -550,7 +561,7 @@
       "photo": null,
       "video_thumb": "img/93.jpg",
       "has_video": true,
-      "views": "527"
+      "views": "528"
     },
     {
       "id": 92,
@@ -561,7 +572,7 @@
       "photo": null,
       "video_thumb": "img/92.jpg",
       "has_video": true,
-      "views": "488"
+      "views": "489"
     },
     {
       "id": 90,
@@ -572,7 +583,7 @@
       "photo": null,
       "video_thumb": "img/90.jpg",
       "has_video": true,
-      "views": "439"
+      "views": "440"
     },
     {
       "id": 89,
@@ -583,7 +594,7 @@
       "photo": "img/89.jpg",
       "video_thumb": null,
       "has_video": false,
-      "views": "438"
+      "views": "439"
     },
     {
       "id": 88,
@@ -594,7 +605,7 @@
       "photo": null,
       "video_thumb": "img/88.jpg",
       "has_video": true,
-      "views": "446"
+      "views": "447"
     },
     {
       "id": 87,
@@ -605,7 +616,7 @@
       "photo": null,
       "video_thumb": "img/87.jpg",
       "has_video": true,
-      "views": "389"
+      "views": "390"
     },
     {
       "id": 86,
@@ -616,7 +627,7 @@
       "photo": null,
       "video_thumb": "img/86.jpg",
       "has_video": true,
-      "views": "387"
+      "views": "388"
     },
     {
       "id": 85,
@@ -627,7 +638,7 @@
       "photo": null,
       "video_thumb": "img/85.jpg",
       "has_video": true,
-      "views": "487"
+      "views": "488"
     },
     {
       "id": 84,
@@ -638,7 +649,7 @@
       "photo": null,
       "video_thumb": "img/84.jpg",
       "has_video": true,
-      "views": "547"
+      "views": "548"
     },
     {
       "id": 83,
@@ -649,18 +660,7 @@
       "photo": null,
       "video_thumb": "img/83.jpg",
       "has_video": true,
-      "views": "485"
-    },
-    {
-      "id": 82,
-      "url": "https://t.me/yamorpeh/82",
-      "date": "2026-10-24T20:38:53Z",
-      "text": "Заставил понервничать вначале, но в итоге сделал свое дело. Поздравляем с заслуженной победой.\n\nНакидаем 🔥",
-      "html": "Заставил понервничать вначале, но в итоге сделал свое дело. Поздравляем с заслуженной победой. <br><br>Накидаем 🔥",
-      "photo": "img/82.jpg",
-      "video_thumb": null,
-      "has_video": false,
-      "views": "536"
+      "views": "486"
     }
   ],
   "next_before": null
